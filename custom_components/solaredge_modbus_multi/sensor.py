@@ -275,10 +275,6 @@ class SolarEdgeSensorBase(CoordinatorEntity, SensorEntity):
     def config_entry_name(self):
         return self._config_entry.data["name"]
 
-    @property
-    def available(self) -> bool:
-        return super().available and self._platform.online
-
     @callback
     def _handle_coordinator_update(self) -> None:
         self.async_write_ha_state()
@@ -1247,6 +1243,7 @@ class HeatSinkTemperature(SolarEdgeSensorBase):
     device_class = SensorDeviceClass.TEMPERATURE
     state_class = SensorStateClass.MEASUREMENT
     native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    entity_category = EntityCategory.DIAGNOSTIC
 
     @property
     def unique_id(self) -> str:
@@ -1287,6 +1284,7 @@ class SolarEdgeTemperatureMMPPT(SolarEdgeSensorBase):
     device_class = SensorDeviceClass.TEMPERATURE
     state_class = SensorStateClass.MEASUREMENT
     native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    entity_category = EntityCategory.DIAGNOSTIC
     suggested_display_precision = 0
 
     @property
@@ -2592,4 +2590,4 @@ class SolarEdgeLastUpdate(SolarEdgeSensorBase):
 
     @property
     def native_value(self) -> datetime.datetime | None:
-        return self._platform.last_update
+        return self.coordinator.last_update_success_time

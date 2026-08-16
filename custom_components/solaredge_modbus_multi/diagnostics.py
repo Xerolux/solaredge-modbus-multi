@@ -43,7 +43,7 @@ async def async_get_config_entry_diagnostics(
     hub = hass.data[DOMAIN][config_entry.entry_id]["hub"]
 
     data: dict[str, Any] = {
-        "pymodbus_version": hub.pymodbus_version,
+        "tmodbus_version": hub.tmodbus_version,
         "config_entry": async_redact_data(config_entry.as_dict(), REDACT_CONFIG),
         "yaml": async_redact_data(hass.data[DOMAIN]["yaml"], REDACT_CONFIG),
     }
@@ -62,6 +62,7 @@ async def async_get_config_entry_diagnostics(
                 "has_battery": inverter.has_battery,
                 "storage_control": format_values(inverter.decoded_storage_control),
                 "use_status_vendor4": inverter.use_status_vendor4,
+                "use_mmppt_units": inverter.use_mmppt_units,
             }
         }
 

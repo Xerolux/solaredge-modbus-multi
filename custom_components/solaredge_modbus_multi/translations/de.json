@@ -34,6 +34,10 @@
       "scan_complete": {
         "title": "Scan abgeschlossen"
       },
+      "features_info": {
+        "title": "Batterien und Steuerungen sind noch nicht aktiviert",
+        "description": "Standardmäßig sind nur offiziell von SolarEdge dokumentierte Funktionen aktiviert: Wechselrichter, Synergy-Wechselrichter und Zähler.\n\nDie Batterieüberwachung und alle Lese-/Schreibsteuerungsfunktionen (Batteriesteuerung, Standortlimitsteuerung) basieren auf Dokumentation, die SolarEdge nicht veröffentlicht. Diese sind standardmäßig deaktiviert und müssen nach dem Hinzufügen dieses Hubs separat über die Konfigurationsoptionen der Integration aktiviert werden.\n\nNicht alle Wechselrichter unterstützen diese Funktionen über Modbus. Sie müssen sich möglicherweise an den SolarEdge-Support wenden, um den Zugriff auf Batterie- und Steuerungsfunktionen für Ihre Anlage freischalten zu lassen."
+      },
       "reconfigure": {
         "title": "SolarEdge Modbus-Konfiguration",
         "data": {
@@ -68,7 +72,6 @@
         "title": "SolarEdge Modbus Optionen",
         "data": {
           "scan_interval": "Abfragehäufigkeit (Sekunden)",
-          "keep_modbus_open": "Modbus-Verbindung geöffnet lassen",
           "detect_meters": "Messgeräte automatisch erkennen",
           "detect_batteries": "Batterien automatisch erkennen",
           "detect_extras": "Zusätzliche Entitäten automatisch erkennen",
@@ -134,6 +137,14 @@
     "detect_timeout_apc": {
       "title": "Fortgeschrittene Leistungssteuerung Zeitlimit",
       "description": "Der Wechselrichter reagierte nicht beim Lesen von Daten für fortgeschrittene Stromversorgungssteuerungen."
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Modbus-YAML-Konfiguration wird nicht mehr unterstützt",
+      "description": "Der Abschnitt `modbus` unter `solaredge_modbus_multi` in der `configuration.yaml` wird nicht mehr unterstützt und wird ignoriert. Bitte entfernen Sie ihn aus Ihrer YAML-Konfiguration."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Option \"Modbus-Verbindung geöffnet lassen\" entfernt",
+      "description": "Die Option \"Modbus-Verbindung geöffnet lassen\" wird nicht mehr unterstützt und wurde aus der Konfiguration dieser Integration entfernt. Es ist keine Aktion erforderlich."
     }
   }
 }

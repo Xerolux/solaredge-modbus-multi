@@ -34,6 +34,10 @@
       "scan_complete": {
         "title": "Scan terminé"
       },
+      "features_info": {
+        "title": "Les batteries et les contrôles ne sont pas encore activés",
+        "description": "Par défaut, seules les fonctionnalités officiellement documentées par SolarEdge sont activées : onduleurs, onduleurs Synergy et compteurs.\n\nLa surveillance des batteries et toutes les fonctionnalités de contrôle en lecture/écriture (contrôle des batteries, contrôle de la limite du site) reposent sur une documentation que SolarEdge ne publie pas. Elles sont désactivées par défaut et doivent être activées séparément depuis les options de configuration de l'intégration après l'ajout de ce hub.\n\nTous les onduleurs ne prennent pas en charge ces fonctionnalités via Modbus. Vous devrez peut-être contacter le support SolarEdge pour faire activer l'accès aux batteries et aux contrôles sur votre installation."
+      },
       "reconfigure": {
         "title": "Configuration SolarEdge Modbus",
         "data": {
@@ -68,7 +72,6 @@
         "title": "Options SolarEdge Modbus",
         "data": {
           "scan_interval": "Fréquence de rafraichissement (en secondes)",
-          "keep_modbus_open": "Garder la connection Modbus ouverte",
           "detect_meters": "Auto-détecter les capteurs",
           "detect_batteries": "Auto-détecter les batteries",
           "detect_extras": "Détection automatique des entités supplémentaires",
@@ -134,6 +137,14 @@
     "detect_timeout_apc": {
       "title": "Timeout de contrôle de puissance avancé",
       "description": "L'onduleur n'a pas répondu lors de la lecture des données pour les contrôles de puissance avancés."
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Configuration YAML Modbus non prise en charge",
+      "description": "La section `modbus` sous `solaredge_modbus_multi` dans `configuration.yaml` n'est plus prise en charge et est ignorée. Veuillez la supprimer de votre configuration YAML."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Option « Garder la connexion Modbus ouverte » supprimée",
+      "description": "L'option « Garder la connexion Modbus ouverte » n'est plus prise en charge et a été supprimée de la configuration de cette intégration. Aucune action n'est requise."
     }
   }
 }

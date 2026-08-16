@@ -34,6 +34,10 @@
       "scan_complete": {
         "title": "Skanowanie zakończone"
       },
+      "features_info": {
+        "title": "Baterie i sterowanie nie są jeszcze włączone",
+        "description": "Domyślnie włączone są tylko funkcje oficjalnie udokumentowane przez SolarEdge: falowniki, falowniki Synergy oraz liczniki.\n\nMonitorowanie baterii oraz wszystkie funkcje sterowania odczytu/zapisu (sterowanie baterią, sterowanie limitem instalacji) opierają się na dokumentacji, której SolarEdge nie publikuje. Są one domyślnie wyłączone i należy je włączyć osobno w opcjach konfiguracji integracji po dodaniu tego huba.\n\nNie wszystkie falowniki obsługują to przez Modbus. Może być konieczny kontakt z pomocą techniczną SolarEdge w celu odblokowania dostępu do baterii i funkcji sterowania w Twojej instalacji."
+      },
       "reconfigure": {
         "title": "Konfiguracja SolarEdge Modbus",
         "data": {
@@ -68,7 +72,6 @@
         "title": "Opcje SolarEdge Modbus",
         "data": {
           "scan_interval": "Częstotliwość odczytu (sekundy)",
-          "keep_modbus_open": "Pozostaw połączenie Modbus otwarte",
           "detect_meters": "Automatycznie wykryj liczniki",
           "detect_batteries": "Automatycznie wykryj baterie",
           "detect_extras": "Automatycznie wykrywaj dodatkowe elementy",
@@ -134,6 +137,14 @@
     "detect_timeout_apc": {
       "title": "Zaawansowany limit czasu kontroli mocy",
       "description": "Falownik nie zareagował podczas czytania danych pod kątem zaawansowanych kontroli mocy."
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Konfiguracja YAML Modbus nie jest już obsługiwana",
+      "description": "Sekcja `modbus` w `solaredge_modbus_multi` w pliku `configuration.yaml` nie jest już obsługiwana i jest ignorowana. Usuń ją z konfiguracji YAML."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Usunięto opcję \"Pozostaw połączenie Modbus otwarte\"",
+      "description": "Opcja \"Pozostaw połączenie Modbus otwarte\" nie jest już obsługiwana i została usunięta z konfiguracji tej integracji. Nie jest wymagana żadna czynność."
     }
   }
 }

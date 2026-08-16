@@ -2,7 +2,16 @@
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 
-This integration provides Modbus/TCP local polling to one or more SolarEdge inverters for Home Assistant. Each inverter can support three meters and three batteries over Modbus/TCP. It works with single inverters, multiple inverters, meters, and batteries. It has significant improvements over similar integrations, and `solaredge_modbus_multi` is actively maintained.
+This integration provides Modbus/TCP local polling to one or more SolarEdge inverters for Home Assistant.
+Each inverter can support three meters and three batteries over Modbus/TCP. It works with single inverters,
+multiple inverters, meters, and batteries. It has significant improvements over similar integrations, and
+`solaredge_modbus_multi` is actively maintained.
+
+By default, only features which are officially documented by SolarEdge are enabled: inverters,
+synergy inverters, and meters. All of the battery (read only) and control features (read/write battery and
+limit controls) can be enabled by configuring the hub after you add it to your Home Assistant. Support for
+batteries and controls is from documentation not publicly available from SolarEdge or through user
+discovery and may not be supported by SolarEdge.
 
 ## Features
 
@@ -13,7 +22,7 @@ This integration provides Modbus/TCP local polling to one or more SolarEdge inve
 - Automatically detects meters and batteries.
 - Supports Three Phase Inverters with Synergy Technology.
 - Polling frequency configuration option (1 to 86400 seconds).
-- Configurable starting inverter device ID.
+- Auto-discovers inverters via Fast Scan (IDs 1–32), Complete Scan (IDs 1–247), or manual device ID list.
 - Connects locally using Modbus/TCP - no cloud dependencies.
 - Informational sensor for device and its attributes
 - Supports status and error reporting sensors.

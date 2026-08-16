@@ -67,7 +67,7 @@ class SolaredgeModbusMultiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for SolarEdge Modbus Multi."""
 
     VERSION = 2
-    MINOR_VERSION = 1
+    MINOR_VERSION = 2
 
     def __init__(self) -> None:
         """Initialize the config flow."""
@@ -75,6 +75,7 @@ class SolaredgeModbusMultiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._scan_task = None
         self._scan_user_input = None
         self._scan_task_result = None
+        self._pending_entry = None
 
     @staticmethod
     @callback
@@ -240,10 +241,12 @@ class SolaredgeModbusMultiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if self._scan_user_input is None:
                 raise AbortFlow("No scan data available")
 
-            return self.async_create_entry(
-                title=self._scan_user_input[CONF_NAME],
-                data=self._scan_user_input,
-            )
+            self._pending_entry = {
+                "title": self._scan_user_input[CONF_NAME],
+                "data": self._scan_user_input,
+            }
+
+            return await self.async_step_features_info()
 
         except Exception as e:
             raise AbortFlow(f"Scan failed: {e}")
@@ -316,9 +319,12 @@ class SolaredgeModbusMultiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
                         self._abort_if_unique_id_configured()
 
-                        return self.async_create_entry(
-                            title=user_input[CONF_NAME], data=user_input
-                        )
+                        self._pending_entry = {
+                            "title": user_input[CONF_NAME],
+                            "data": user_input,
+                        }
+
+                        return await self.async_step_features_info()
 
                 finally:
                     await scanner.disconnect()
@@ -348,6 +354,21 @@ class SolaredgeModbusMultiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 },
             ),
             errors=errors,
+        )
+
+    async def async_step_features_info(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Inform the user that batteries and controls are opt-in after setup."""
+        if user_input is not None:
+            entry = self._pending_entry
+            self._pending_entry = None
+
+            return self.async_create_entry(title=entry["title"], data=entry["data"])
+
+        return self.async_show_form(
+            step_id="features_info",
+            data_schema=vol.Schema({}),
         )
 
     async def async_step_reconfigure(
@@ -455,9 +476,6 @@ class SolaredgeModbusMultiOptionsFlowHandler(OptionsFlow):
                 CONF_SCAN_INTERVAL: self.config_entry.options.get(
                     CONF_SCAN_INTERVAL, ConfDefaultInt.SCAN_INTERVAL
                 ),
-                ConfName.KEEP_MODBUS_OPEN: self.config_entry.options.get(
-                    ConfName.KEEP_MODBUS_OPEN, bool(ConfDefaultFlag.KEEP_MODBUS_OPEN)
-                ),
                 ConfName.DETECT_METERS: self.config_entry.options.get(
                     ConfName.DETECT_METERS, bool(ConfDefaultFlag.DETECT_METERS)
                 ),
@@ -483,10 +501,6 @@ class SolaredgeModbusMultiOptionsFlowHandler(OptionsFlow):
                         CONF_SCAN_INTERVAL,
                         default=user_input[CONF_SCAN_INTERVAL],
                     ): vol.Coerce(int),
-                    vol.Optional(
-                        f"{ConfName.KEEP_MODBUS_OPEN}",
-                        default=user_input[ConfName.KEEP_MODBUS_OPEN],
-                    ): cv.boolean,
                     vol.Optional(
                         f"{ConfName.DETECT_METERS}",
                         default=user_input[ConfName.DETECT_METERS],

@@ -34,6 +34,10 @@
       "scan_complete": {
         "title": "Scan voltooid"
       },
+      "features_info": {
+        "title": "Batterijen en besturingen zijn nog niet ingeschakeld",
+        "description": "Standaard zijn alleen door SolarEdge officieel gedocumenteerde functies ingeschakeld: omvormers, Synergy-omvormers en meters.\n\nBatterijbewaking en alle lees-/schrijfbesturingsfuncties (batterijbesturing, locatielimietbesturing) zijn gebaseerd op documentatie die SolarEdge niet publiceert. Deze zijn standaard uitgeschakeld en moeten na het toevoegen van deze hub apart worden ingeschakeld via de configuratieopties van de integratie.\n\nNiet alle omvormers ondersteunen dit via Modbus. Mogelijk moet u contact opnemen met SolarEdge-support om toegang tot batterij- en besturingsfuncties op uw installatie te laten activeren."
+      },
       "reconfigure": {
         "title": "SolarEdge Modbus-configuratie",
         "data": {
@@ -68,7 +72,6 @@
         "title": "SolarEdge Modbus Instellingen",
         "data": {
           "scan_interval": "Oproepfrequentie (seconden)",
-          "keep_modbus_open": "Houd Modbus-verbinding open",
           "detect_meters": "Meters automatisch detecteren",
           "detect_batteries": "Batterijen automatisch detecteren",
           "detect_extras": "Automatische detectie van aanvullende entiteiten",
@@ -134,6 +137,14 @@
     "detect_timeout_apc": {
       "title": "Geavanceerde time -out voor stroomregeling",
       "description": "De omvormer reageerde niet tijdens het lezen van gegevens voor geavanceerde stroomregeling."
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Modbus YAML-configuratie niet meer ondersteund",
+      "description": "De sectie `modbus` onder `solaredge_modbus_multi` in `configuration.yaml` wordt niet meer ondersteund en wordt genegeerd. Verwijder deze uit uw YAML-configuratie."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Optie 'Houd Modbus-verbinding open' verwijderd",
+      "description": "De optie \"Houd Modbus-verbinding open\" wordt niet meer ondersteund en is verwijderd uit de configuratie van deze integratie. Er is geen actie vereist."
     }
   }
 }

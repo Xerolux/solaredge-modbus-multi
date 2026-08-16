@@ -14,8 +14,12 @@ SETUP_SCAN_FAST = "scan_fast"  # Scan IDs 1-32
 SETUP_SCAN_FULL = "scan_full"  # Scan IDs 1-247
 SETUP_MANUAL = "manual_list"
 
-# raise a startup exception if pymodbus version is less than this
-PYMODBUS_REQUIRED_VERSION = "3.8.3"
+# Number of read-only poll cycles to keep a unit's post-write message
+# spacing active before clearing it back to 0.
+WRITE_SETTLE_CYCLES: Final = 2
+
+# raise a startup exception if tmodbus version is less than this
+TMODBUS_REQUIRED_VERSION = "0.5.0"
 
 # units missing in homeassistant core
 ENERGY_VOLT_AMPERE_HOUR: Final = "VAh"
@@ -41,6 +45,7 @@ DETECT_EVSE_REGEX = re.compile(
 )
 
 STATUS_VENDOR4_VERSION = "3.20.0"  # solaredge firmware version
+MMPPT_UNITS_VERSION = "4.13.0"  # solaredge firmware version
 INVERTED_POWER_VERSION = "2026.2.0"  # home assistant core version
 
 
@@ -67,28 +72,12 @@ class ModbusExceptions:
 class RetrySettings(IntEnum):
     """Retry settings when opening a connection to the inverter fails."""
 
-    Time = 800  # first attempt in milliseconds
-    Ratio = 3  # time multiplier between each attempt
-    Limit = 5  # number of attempts before failing
-
-
-class ModbusDefaults(IntEnum):
-    """Values to pass to pymodbus"""
-
-    """
-        ReconnectDelay doubles automatically with each unsuccessful connect, from
-        ReconnectDelay to ReconnectDelayMax.
-        Set `ReconnectDelay = 0` to avoid automatic reconnection.
-        Disabled because it didn't work properly with HA Async in PR#360.
-
-        ReconnectDelay and ReconnectDelayMax can be set to seconds.milliseconds
-        values using the advanced YAML configuration option.
-    """
-
-    Timeout = 3  # Timeout for a request, in seconds.
-    Retries = 3  # Max number of retries per request.
-    ReconnectDelay = 0  # Minimum in seconds before reconnecting.
-    ReconnectDelayMax = 3  # Maximum in seconds before reconnecting.
+    Time = 1000  # first attempt in milliseconds
+    Ratio = 2  # time multiplier between each attempt
+    Limit = 6  # number of attempts before failing
+    ModbusTimeouts = 3  # modbus timeouts before calling disconnect
+    RequestTimeout = 3  # timeout for a single modbus request, in seconds
+    RequestRetries = 3  # max attempts for a single modbus request
 
 
 class SolarEdgeTimeouts(IntEnum):
@@ -129,7 +118,6 @@ class ConfDefaultFlag(IntEnum):
     DETECT_METERS = 1
     DETECT_BATTERIES = 0
     DETECT_EXTRAS = 0
-    KEEP_MODBUS_OPEN = 0
     ADV_PWR_CONTROL = 0
     ADV_STORAGE_CONTROL = 0
     ADV_SITE_LIMIT_CONTROL = 0
@@ -147,7 +135,6 @@ class ConfName(StrEnum):
     DETECT_METERS = "detect_meters"
     DETECT_BATTERIES = "detect_batteries"
     DETECT_EXTRAS = "detect_extras"
-    KEEP_MODBUS_OPEN = "keep_modbus_open"
     ADV_PWR_CONTROL = "advanced_power_control"
     ADV_STORAGE_CONTROL = "adv_storage_control"
     ADV_SITE_LIMIT_CONTROL = "adv_site_limit_control"

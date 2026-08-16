@@ -34,6 +34,10 @@
       "scan_complete": {
         "title": "Scansione completata"
       },
+      "features_info": {
+        "title": "Batterie e controlli non sono ancora abilitati",
+        "description": "Per impostazione predefinita, sono abilitate solo le funzionalità ufficialmente documentate da SolarEdge: inverter, inverter Synergy e contatori.\n\nIl monitoraggio della batteria e tutte le funzionalità di controllo in lettura/scrittura (controllo della batteria, controllo del limite del sito) si basano su documentazione non pubblicata da SolarEdge. Queste funzionalità sono disabilitate per impostazione predefinita e devono essere attivate separatamente dalle opzioni di configurazione dell'integrazione dopo l'aggiunta di questo hub.\n\nNon tutti gli inverter supportano queste funzionalità tramite Modbus. Potrebbe essere necessario contattare l'assistenza SolarEdge per far abilitare l'accesso a batteria e controlli sul proprio impianto."
+      },
       "reconfigure": {
         "title": "Configurazione Modbus SolarEdge",
         "data": {
@@ -68,7 +72,6 @@
         "title": "Opzioni Modbus SolarEdge",
         "data": {
           "scan_interval": "Frequenza di polling (secondi)",
-          "keep_modbus_open": "Mantieni aperta la connessione Modbus",
           "detect_meters": "Misuratori di rilevamento automatico",
           "detect_batteries": "Rilevamento automatico delle batterie",
           "detect_extras": "Rileva automaticamente entità aggiuntive",
@@ -134,6 +137,14 @@
     "detect_timeout_apc": {
       "title": "Timeout di controllo del potere avanzato",
       "description": "L'inverter non ha risposto durante la lettura dei dati per i controlli di potenza avanzati."
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Configurazione YAML Modbus non più supportata",
+      "description": "La sezione `modbus` sotto `solaredge_modbus_multi` in `configuration.yaml` non è più supportata e viene ignorata. Rimuovila dalla tua configurazione YAML."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Opzione \"Mantieni aperta la connessione Modbus\" rimossa",
+      "description": "L'opzione \"Mantieni aperta la connessione Modbus\" non è più supportata ed è stata rimossa dalla configurazione di questa integrazione. Non è richiesta alcuna azione."
     }
   }
 }

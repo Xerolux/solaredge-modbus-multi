@@ -34,6 +34,10 @@
       "scan_complete": {
         "title": "Skanning fullført"
       },
+      "features_info": {
+        "title": "Batterier og kontroller er ikke aktivert ennå",
+        "description": "Som standard er kun offisielt dokumenterte SolarEdge-funksjoner aktivert: vekselrettere, Synergy-vekselrettere og målere.\n\nBatteriovervåking og alle lese-/skrivekontrollfunksjoner (batterikontroll, stedsgrensekontroll) er basert på dokumentasjon som SolarEdge ikke publiserer. Disse er deaktivert som standard og må aktiveres separat fra integrasjonens konfigurasjonsalternativer etter at denne huben er lagt til.\n\nIkke alle vekselrettere støtter dette over Modbus. Du må kanskje kontakte SolarEdge-support for å få tilgang til batteri- og kontrollfunksjoner aktivert på anlegget ditt."
+      },
       "reconfigure": {
         "title": "SolarEdge Modbus-konfigurasjon",
         "data": {
@@ -68,7 +72,6 @@
         "title": "SolarEdge Modbus-alternativer",
         "data": {
           "scan_interval": "Avstemningsfrekvens (sekunder)",
-          "keep_modbus_open": "Hold Modbus-tilkoblingen åpen",
           "detect_meters": "Automatisk oppdagelse av målere",
           "detect_batteries": "Automatisk gjenkjenning av batterier",
           "detect_extras": "Automatisk oppdage flere enheter",
@@ -134,6 +137,14 @@
     "detect_timeout_apc": {
       "title": "Avansert timeout for strømkontroll",
       "description": "Omformeren svarte ikke mens du leste data for avanserte strømkontroller."
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Modbus YAML-konfigurasjon støttes ikke lenger",
+      "description": "Seksjonen `modbus` under `solaredge_modbus_multi` i `configuration.yaml` støttes ikke lenger og blir ignorert. Fjern den fra YAML-konfigurasjonen din."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Alternativet «Hold Modbus-tilkoblingen åpen» er fjernet",
+      "description": "Alternativet «Hold Modbus-tilkoblingen åpen» støttes ikke lenger og er fjernet fra konfigurasjonen til denne integrasjonen. Ingen handling er nødvendig."
     }
   }
 }
